@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>反作用力</title>
 <style>
   @page { size: 183mm 258mm; margin: 8mm 8mm 8mm 12mm; }
@@ -47,6 +48,35 @@
   .vec { position: relative; display: inline-block; font-style: italic; padding-top: 0.25em; }
   .vec::before { content: ""; position: absolute; left: 0.05em; right: -0.15em; top: 0.08em; height: 0.3em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 6' preserveAspectRatio='none'%3E%3Cpath d='M0.5 3H19 M15.5 0.7L19 3L15.5 5.3' fill='none' stroke='%234A1D78' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%; }
   @media print { * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+  /* ---- 螢幕／手機版（列印不受影響） ---- */
+  .tscroll { margin: 0; }
+  @media screen {
+    .tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  }
+  @media screen and (max-width: 760px) {
+    .page { width: auto; padding: 24px 18px 64px; }
+    body { font-size: 16px; }
+    .head, .ttl { font-size: 18px; }
+    .law { display: inline-block; margin-left: 0; font-size: 19px; }
+    .rule, .rule p, #l1, #l2 { white-space: normal !important; font-size: 15px !important; }
+    .note, .d, .wbox { font-size: 15px; }
+    .figrow { flex-direction: column; gap: 4mm; }
+    .figrow .fig { width: 72%; max-width: 280px; height: auto; margin: 0 auto; }
+    .wbox { width: 100%; }
+    .eq { grid-template-columns: auto auto auto minmax(0, 1fr); column-gap: 6px; justify-content: stretch; }
+    .t { font-size: 14px; }
+    .t .n, .t caption .sub { white-space: normal; }
+    .t .s br { display: none; }
+    .t th:first-child { white-space: nowrap; }
+  }
+  #reloadBtn { display: none; position: fixed; right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom));
+    width: 48px; height: 48px; border-radius: 50%; border: none; background: #7B2FBE; color: #fff; font-size: 24px; line-height: 48px;
+    box-shadow: 0 2px 8px rgba(74,29,120,.35); z-index: 99; -webkit-tap-highlight-color: transparent; }
+  #reloadBtn:active { transform: scale(0.92); }
+  @media screen and (display-mode: standalone) { #reloadBtn { display: block; } }
+  html.standalone #reloadBtn { display: block; }
+  @media print { #reloadBtn { display: none !important; } }
 </style>
 </head>
 <body>
@@ -116,7 +146,7 @@
 </div>
 
 <div class="tblwrap" id="tw">
-<table class="t" id="tb">
+<div class="tscroll"><table class="t" id="tb">
 <caption style="text-align:left"><span class="ttl">《 相互作用力 vs 平衡力 》</span><span class="sub">(當兩者都是大小相等、方向相反、共線時，該怎麼區分？)</span></caption>
 <tr><th>比較項目</th><th>相互作用力</th><th>平衡力</th></tr>
 <tr><th>同時性</th><td>同時產生、同時消失</td><td>未必同時</td></tr>
@@ -124,14 +154,16 @@
 <tr><th>性質</th><td>相同</td><td>未必相同</td></tr>
 <tr><th>與運動的關係</th><td>與運動無關<br><span class="s"><span class="n">(當電梯中放置一物體，此時無論電梯是怎麼加速度</span><br><span class="n">運動或靜止，物體給電梯的壓力=電梯給物體的正向力)</span></span></td><td>靜止、等速度<br><span class="s"><span class="n">(只有電梯是靜止/等速時，物體受到的</span><br><span class="n">重力=物體受到的正向力，才會成立)</span></span></td></tr>
 <tr><th>合力<br><span class="s">(合力定義: 作用在同一物體上)</span></th><td>不可求<br><span class="s">(因為作用在不同物體上)</span></td><td>為 0</td></tr>
-</table>
+</table></div>
 </div>
 
 </div>
 <script>
 (function(){
   var w=document.getElementById('tw'), t=document.getElementById('tb');
-  function fit(){ t.style.zoom=1; var k=w.clientWidth/t.scrollWidth; if(k<1) t.style.zoom=k;
+  function narrow(){ return window.matchMedia('screen and (max-width: 760px)').matches; }
+  function fit(){ t.style.zoom=1;
+    if(narrow()){ document.querySelectorAll('#l1,#l2,.rule p').forEach(function(e){ e.style.fontSize=''; }); return; } var k=w.clientWidth/t.scrollWidth; if(k<1) t.style.zoom=k;
     var p=document.getElementById('l1'), f=13; p.style.fontSize=f+'px';
     while(p.scrollWidth>p.clientWidth && f>9){ f-=0.25; p.style.fontSize=f+'px'; }
     document.getElementById('l2').style.fontSize=f+'px';
@@ -143,6 +175,17 @@
     if(h>avail) pg.style.zoom=avail/h; }
   window.addEventListener('beforeprint',fitPage);
   fit(); window.addEventListener('beforeprint',fit); window.addEventListener('resize',fit);
+})();
+</script>
+<button id="reloadBtn" type="button" aria-label="重新整理，載入最新版">⟳</button>
+<script>
+(function(){
+  if (window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) {
+    document.documentElement.classList.add('standalone');
+  }
+  document.getElementById('reloadBtn').addEventListener('click', function(){
+    location.replace(location.pathname + '?r=' + Date.now());
+  });
 })();
 </script>
 </body>
