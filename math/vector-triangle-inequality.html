@@ -6,6 +6,7 @@
 <title>三角不等式：為什麼是這樣？（Ch3-1 平面向量）</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
+  :root { --va:#111; --vb:#0F6E56; --vs:#7B2FBE; --mu:#888; --tick:#999; --tl:#555; --th:#333; }
   @page { size: 183mm 258mm; margin: 8mm 8mm 8mm 12mm; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: #fff; color: #000; }
@@ -72,6 +73,26 @@
     .t td:first-child, .t th:first-child { white-space: nowrap; }
     .mc .n { font-size: 17px; }
     .mc .l { font-size: 11.5px; }
+  }
+
+  /* ---- 黑底風格（僅螢幕；列印維持白底） ---- */
+  @media screen {
+    :root { --va:#ecebe6; --vb:#5DCAA5; --vs:#C39BF5; --mu:#6f6f6f; --tick:#666; --tl:#a9a8a2; --th:#cfcfcf; color-scheme: dark; }
+    html, body { background: #121314; color: #ecebe6; }
+    .ttl { color: #E4D2FA; background: #2A1F3A; border-left-color: #9B5DE5; }
+    .ttl .sub { color: #B8A8CC; }
+    h2 { color: #D2B5F5; border-bottom-color: #4B3A63; }
+    .key { background: #1E1828; border-color: #9B5DE5; }
+    .note { color: #bdbcb6; }
+    .t th, .t td { border-color: #4a4a4a; }
+    .t th { color: #C39BF5; background: #1c1a21; }
+    .fig { border-color: #333; background: #17181a; }
+    .btns button { background: #1b1d1f; color: #E4D2FA; border-color: #9B5DE5; }
+    .btns button:active { background: #2A1F3A; }
+    .row input { accent-color: #9B5DE5; }
+    .mc { background: #222427; }
+    .mc.on { background: #2A1F3A; outline-color: #9B5DE5; }
+    .mc .l { color: #a9a8a2; }
   }
   #reloadBtn { display: none; position: fixed; right: calc(16px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom));
     width: 48px; height: 48px; border-radius: 50%; border: none; background: #7B2FBE; color: #fff; font-size: 24px; line-height: 48px;
@@ -166,9 +187,9 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
 </div>
 <svg id="fig" viewBox="0 0 680 320" role="img" aria-label="向量 a、b 頭尾相接與 a+b">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="context-stroke" stroke="context-stroke" stroke-width="1"/></marker>
-<marker id="ah0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#111"/></marker>
-<marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#0F6E56"/></marker>
-<marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#7B2FBE"/></marker></defs>
+<marker id="ah0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9Z"/></marker>
+<marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9Z"/></marker>
+<marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9Z"/></marker></defs>
 <g id="g"></g>
 </svg>
 <div class="row"><span class="lb">夾角 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span></span></span></span></span><input type="range" id="th" min="0" max="180" step="1" value="60"><span class="num" id="tho"></span></div>
@@ -1033,7 +1054,8 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
 <button id="reloadBtn" type="button" aria-label="重新整理，載入最新版">⟳</button>
 <script>
 (function(){
-var NS='http://www.w3.org/2000/svg',CA='#111',CB='#0F6E56',CS='#7B2FBE',MU='#888';
+var NS='http://www.w3.org/2000/svg',CA,CB,CS,MU,TK,TL,TH;
+function C(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
 function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
 function vl(p,x,y,parts,c){var cx=x;parts.forEach(function(s){var t=el('text',{x:s==='+'?cx+1:cx,y:y,fill:c,'font-size':19,'font-family':'Times New Roman,serif','font-style':s==='+'?'normal':'italic'},p);t.textContent=s;if(s!=='+'){el('path',{d:'M'+(cx+1)+' '+(y-16)+'H'+(cx+10),stroke:c,'stroke-width':1.1,fill:'none'},p);el('path',{d:'M'+(cx+9.5)+' '+(y-18.6)+'L'+(cx+13)+' '+(y-16)+'L'+(cx+9.5)+' '+(y-13.4)+'Z',fill:c},p)}cx+=s==='+'?15:14})}
 function tx(p,x,y,s,c,sz){var t=el('text',{x:x,y:y,fill:c,'font-size':sz||16,'font-family':'Times New Roman,serif','font-style':'italic','text-anchor':'middle'},p);t.textContent=s;return t}
@@ -1043,6 +1065,8 @@ var th=document.getElementById('th'),la=document.getElementById('la'),lb=documen
 [th,la,lb].forEach(function(e){e.addEventListener('input',draw)});
 document.querySelectorAll('.btns button').forEach(function(b){b.addEventListener('click',function(){th.value=b.getAttribute('data-t');draw()})});
 function draw(){
+CA=C('--va');CB=C('--vb');CS=C('--vs');MU=C('--mu');TK=C('--tick');TL=C('--tl');TH=C('--th');
+[['ah0',CA],['ah1',CB],['ah2',CS]].forEach(function(m){document.querySelector('#'+m[0]+' path').setAttribute('fill',m[1])});
 var t=+th.value,a=+la.value,b=+lb.value;
 document.getElementById('tho').textContent=t+'°';document.getElementById('lao').textContent=a;document.getElementById('lbo').textContent=b;
 var r=t*Math.PI/180,bx=b*Math.cos(r),by=b*Math.sin(r),sx=a+bx,sy=by,s=Math.hypot(sx,sy);
@@ -1052,8 +1076,8 @@ function P(x,y){return [ox+x*K,Y-y*K]}
 if(t!==0&&t!==180){
 var O=P(0,0),A=P(a,0),T=P(sx,sy),Ax=A[0],Ay=A[1];
 el('line',{x1:Ax,y1:Ay,x2:Ax+48,y2:Ay,stroke:MU,'stroke-width':1.2,'stroke-dasharray':'4 4'},g);
-var R=26;el('path',{d:'M'+(Ax+R)+' '+Ay+'A'+R+' '+R+' 0 0 0 '+(Ax+R*Math.cos(r))+' '+(Ay-R*Math.sin(r)),fill:'none',stroke:'#555','stroke-width':1.2},g);
-tx(g,Ax+(R+12)*Math.cos(r/2),Ay-(R+12)*Math.sin(r/2)+5,'θ','#333',16);
+var R=26;el('path',{d:'M'+(Ax+R)+' '+Ay+'A'+R+' '+R+' 0 0 0 '+(Ax+R*Math.cos(r))+' '+(Ay-R*Math.sin(r)),fill:'none',stroke:TH,'stroke-width':1.2},g);
+tx(g,Ax+(R+12)*Math.cos(r/2),Ay-(R+12)*Math.sin(r/2)+5,'θ',TH,16);
 var R2=15;el('path',{d:'M'+(Ax+R2*Math.cos(r))+' '+(Ay-R2*Math.sin(r))+'A'+R2+' '+R2+' 0 0 0 '+(Ax-R2)+' '+Ay,fill:'none',stroke:CS,'stroke-width':1.2},g);
 var hb=(r+Math.PI)/2;if(t>=14&&t<=166)tx(g,Ax+34*Math.cos(hb),Ay-34*Math.sin(hb)+5,'π−θ',CS,15);
 ar(g,O[0],O[1],Ax,Ay,CA,'ah0');ar(g,Ax,Ay,T[0],T[1],CB,'ah1');ar(g,O[0],O[1],T[0],T[1],CS,'ah2');
@@ -1071,8 +1095,8 @@ if(s>0.01)vl(g,(Ox+Tx)/2-20,Y-121,['a','+','b'],CS);else{var z=el('text',{x:Ox+1
 var lo=Math.abs(a-b),hi=a+b;
 document.getElementById('lo').textContent=f(lo);document.getElementById('s').textContent=f(s);document.getElementById('hi').textContent=f(hi);
 var n=document.getElementById('nlg');n.innerHTML='';function X(v){return 60+v*56}
-el('line',{x1:X(0),y1:24,x2:X(10),y2:24,stroke:'#999','stroke-width':1},n);
-for(var i=0;i<=10;i++){el('line',{x1:X(i),y1:19,x2:X(i),y2:29,stroke:'#999','stroke-width':1},n);var q=el('text',{x:X(i),y:50,'text-anchor':'middle',fill:'#555','font-size':14},n);q.textContent=i}
+el('line',{x1:X(0),y1:24,x2:X(10),y2:24,stroke:TK,'stroke-width':1},n);
+for(var i=0;i<=10;i++){el('line',{x1:X(i),y1:19,x2:X(i),y2:29,stroke:TK,'stroke-width':1},n);var q=el('text',{x:X(i),y:50,'text-anchor':'middle',fill:TL,'font-size':14},n);q.textContent=i}
 el('rect',{x:X(lo),y:17,width:Math.max(X(hi)-X(lo),2),height:14,rx:3,fill:CS,'fill-opacity':.22},n);
 el('circle',{cx:X(s),cy:24,r:6.5,fill:CS},n);
 ['r1','r2','r3'].forEach(function(id){document.getElementById(id).classList.remove('on')});
@@ -1080,8 +1104,8 @@ document.getElementById(t===0?'r2':t===180?'r3':'r1').classList.add('on');
 }
 draw();
 var fig=document.getElementById('fig');
-function tight(){var bb=document.getElementById('g').getBBox();fig.setAttribute('viewBox','0 '+Math.floor(bb.y-14)+' 680 '+Math.ceil(bb.height+28));}
-function loose(){fig.setAttribute('viewBox','0 0 680 320');}
+function tight(){draw();var bb=document.getElementById('g').getBBox();fig.setAttribute('viewBox','0 '+Math.floor(bb.y-14)+' 680 '+Math.ceil(bb.height+28));}
+function loose(){draw();fig.setAttribute('viewBox','0 0 680 320');}
 window.__tight=tight;
 window.addEventListener('beforeprint',tight);window.addEventListener('afterprint',loose);
 if(window.matchMedia){var mq=matchMedia('print');var cb=function(e){e.matches?tight():loose()};mq.addEventListener?mq.addEventListener('change',cb):mq.addListener(cb);}
