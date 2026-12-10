@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="功德帳">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#4b2470">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>功德帳</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f4fb;font-family:"Noto Sans TC","PingFang TC",sans-serif;font-weight:500;color:#231b2e;font-size:16px}
+a{color:#4b2470}
+button{font-family:inherit;cursor:pointer}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
+.s0{background:#fde3e1;color:#8f1d16}.s1{background:#fff0c7;color:#6e5000}.s2{background:#d9f2e4;color:#17603e}.s3{background:#ece9f0;color:#4f4660}.s4{background:#f3eef8;color:#8a8099}
+.gold{background:#f6e7c4;color:#5a3c0c;border:1px solid #e3c477}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:#efe9f6;color:#4b2470;font-size:14px;margin:2px 4px 2px 0;white-space:nowrap}
+.tag.big{background:#f6e7c4;color:#5a3c0c;border:1px solid #e3c477;font-weight:700}
+.msg{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;max-width:92%;background:#17603e;color:#fff;padding:14px 22px;border-radius:14px;font-weight:700;text-align:center;display:none;z-index:9}
+#sync{display:none;position:fixed;top:8px;right:10px;z-index:20;background:#fff;color:#6b5a80;border:1px solid #e4dcee;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.empty{text-align:center;color:#6b5a80;padding:30px 0}
+/* 編輯表單（手機、電腦共用） */
+.form{display:flex;flex-direction:column;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#6b5a80}
+.field input{height:48px;border-radius:12px;border:1px solid #e9d48a;background:#fff8dc;padding:0 12px;font-size:19px;font-weight:700;font-family:inherit;width:100%}
+.btns{display:flex;gap:8px}
+.btn{flex:1;height:48px;border-radius:12px;border:1px solid #e4dcee;background:#fff;font-size:16px;font-weight:700}
+.btn.sel{background:#efe9f6;border-color:#4b2470;color:#4b2470}
+.save{height:52px;border-radius:12px;border:none;background:#17603e;color:#fff;font-size:18px;font-weight:900}
+.waive{height:46px;border-radius:12px;border:1px solid #d6d0de;background:#fff;color:#4f4660;font-size:15px;font-weight:700}
+/* ── 手機版 ── */
+#m .top{background:#4b2470;color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:5}
+#m .title{font-size:19px;font-weight:900;margin-bottom:6px}
+#m .money{font-size:28px;font-weight:900}#m .money small{font-size:14px;font-weight:500;opacity:.85}
+#m .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.25);overflow:hidden;margin:8px 0 10px}#m .bar div{height:10px;background:#bfe9d1;border-radius:5px}
+#m .search{width:100%;height:46px;border:none;border-radius:12px;padding:0 14px;font-size:16px}
+#m .tabs{display:flex;gap:6px;padding:10px 12px 4px}
+#m .tab{flex:1;height:44px;border-radius:12px;border:1px solid #e4dcee;background:#fff;font-size:15px;font-weight:700}
+#m .tab.on{background:#4b2470;color:#fff;border-color:#4b2470}
+#m .list{padding:8px 12px 40px;display:flex;flex-direction:column;gap:10px}
+#m .card{background:#fff;border-radius:16px;padding:14px;border:1px solid #e4dcee}
+#m .card.open{border:2px solid #4b2470}
+#m .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#m .name{font-size:19px;font-weight:900;flex:1;min-width:0}
+#m .amt{font-size:19px;font-weight:900;text-align:right;white-space:nowrap;flex-shrink:0}#m .amt.g{color:#5a3c0c}
+#m .tags{margin-top:6px}
+#m .small{font-size:13px;color:#6b5a80;margin-top:4px}
+#m .form{margin-top:12px}
+.rowno{font-size:13px;font-weight:500;color:#9a8db0;text-decoration:none;white-space:nowrap}
+/* ── 電腦版（F）── */
+#d{display:none;max-width:1360px;margin:0 auto;padding:32px 40px 60px;flex-direction:column;gap:22px}
+#d h1{margin:0;font-size:32px;font-weight:900}
+#d .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+#d .sub{font-size:14px;color:#6b5a80}
+#d .pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#d .pill{padding:8px 16px;border-radius:999px;border:2px solid transparent;font-size:15px;font-weight:700}
+#d .pill.on{border-color:#4b2470}
+#d .pill.all{background:#4b2470;color:#fff}
+#d .dsearch{height:42px;border-radius:999px;border:1px solid #e4dcee;padding:0 16px;font-size:15px;width:240px;font-family:inherit}
+#d .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#d .kpi{background:#fff;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 0 #e4dcee}
+#d .kpi .l{font-size:15px;color:#6b5a80}
+#d .kpi .v{font-size:34px;font-weight:900}
+#d .kpi .s{font-size:14px;color:#6b5a80}
+#d .kpi.goldk{background:#f6e7c4;border:2px solid #c9932e;box-shadow:none}
+#d .kpi.goldk .l,#d .kpi.goldk .s{color:#6b4a12}#d .kpi.goldk .v{color:#5a3c0c}
+#d .pbar{height:10px;border-radius:5px;background:#ebe4f2;overflow:hidden}#d .pbar div{height:10px;border-radius:5px;background:#17603e}
+#d .sec{font-size:20px;font-weight:900}
+#d .sec small{font-size:15px;font-weight:500;color:#6b5a80}
+.mx{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:16px;font-size:16px}
+.mx th{font-weight:700;color:#4b2470;background:#f3eef8;padding:12px 14px;border-bottom:2px solid #4b2470;text-align:right}
+.mx th:first-child{text-align:left}
+.mx th.g{background:#f6e7c4;color:#5a3c0c;border-bottom-color:#c9932e}
+.mx td{padding:12px 14px;border-bottom:1px solid #ebe4f2;background:#fff;text-align:right;font-size:18px;font-weight:900}
+.mx td:first-child{text-align:left;font-size:16px;font-weight:700}
+.mx td.g{background:#fbf1da;color:#5a3c0c}
+.mx td.dim{color:#b9aec6;font-weight:500}
+.mx tr.tot td{background:#4b2470;color:#fff}
+.hh{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:16px;font-size:16px}
+.hh th{font-weight:700;color:#fff;background:#4b2470;padding:12px 12px;text-align:left;white-space:nowrap}
+.hh td{padding:12px 12px;border-bottom:1px solid #ebe4f2;background:#fff;vertical-align:middle}
+.hh tr.r{cursor:pointer}.hh tr.r:hover td{background:#faf7fd}
+.hh tr.r:hover td.in{background:#fff3c4}
+.hh td.n{text-align:right;font-weight:700;white-space:nowrap}
+.hh td.in{background:#fff8dc}
+.hh td.bigc{background:#f6e7c4;color:#5a3c0c;font-size:18px;font-weight:900}
+.hh td.neg{color:#8f1d16;font-weight:900}.hh td.ok{color:#17603e;font-weight:900}
+.hh td.mute{color:#a89c8f}
+.hh tr.ed td{background:#f3eef8;padding:16px}
+.hh .who{font-weight:900;font-size:17px}
+.dform{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.dform .field{width:180px}
+.dform .btns{width:220px}
+.dform .save{width:160px}.dform .waive{width:120px}
+@media (min-width:900px){#m{display:none}#d{display:flex}}
+#gate{display:none;font-size:20px;padding:60px 28px;color:#4b2470;text-align:center;line-height:1.7}
+#rf{display:none;position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:none;background:#4b2470;color:#fff;font-size:26px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:30}
+@media (display-mode: standalone){#rf{display:block}}
+@media print{#rf{display:none!important}}
+</style>
+</head>
+<body>
+<!-- 手機版 -->
+<div id="gate">🙏 請用 Scott 給你的<b>專屬連結</b>打開功德帳。</div>
+<div id="m">
+  <div id="zbar" style="display:none;background:#fff8dc;border-bottom:1px solid #e9d48a;padding:8px 10px;font-size:13px;color:#6b4a12"><b>字級試看</b>（只有你看得到）<div id="zbtns" style="display:flex;gap:6px;margin-top:6px"></div></div>
+  <div class="top">
+    <div class="title" id="mtitle">💰 功德帳</div>
+    <div class="money"><span id="mpaid">—</span> <small>／ <span id="mdue">—</span>　未收 <span id="munpaid">—</span></small></div>
+    <div class="bar"><div id="mbar" style="width:0%"></div></div>
+    <input class="search" id="mq" placeholder="🔍 搜尋姓名、牌位或匯款末 3 碼" aria-label="搜尋">
+  </div>
+  <div class="tabs" id="mtabs">
+    <button class="tab on" data-f="0">未繳</button>
+    <button class="tab" data-f="1">部分</button>
+    <button class="tab" data-f="2">已繳</button>
+    <button class="tab" data-f="all">全部</button>
+  </div>
+  <div class="list" id="mlist"><div class="empty">讀取中…</div></div>
+</div>
+<!-- 電腦版 -->
+<div id="d">
+  <div class="head">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div class="sub">點任何一戶可以記收款　｜　<a id="sheetLink" href="#" target="_blank">📄 打開 Google Sheet 功德帳</a></div>
+      <h1 id="dtitle">💰 功德帳</h1>
+    </div>
+    <div class="pills" id="dpills"></div>
+  </div>
+  <div class="kpis" id="dkpis"></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div class="sec">牌位總覽</div>
+    <table class="mx" id="dmx"></table>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <div class="sec">每戶收款 <small>（未繳排最上面；點一戶就能記收款）</small></div>
+      <input class="dsearch" id="dq" placeholder="🔍 搜尋姓名、牌位、末 3 碼">
+    </div>
+    <table class="hh" id="dhh"></table>
+  </div>
+</div>
+<div class="msg" id="msg"></div>
+<div id="sync">⟳ 同步中…</div>
+<button id="rf" onclick="location.replace(location.pathname+'?r='+Date.now()+location.hash)" aria-label="重新整理">⟳</button>
+<script>
+var API='https://script.google.com/macros/s/AKfycbz7t28GjVOQh-u1bHLUO9orgrW6hBppYKy3advVkKUWNfG-lFNZhXtR6N0ojNVWa78/exec';
+var K=(function(){ var m=location.hash.match(/k=([0-9a-f]{32})/); var k=m?m[1]:''; try{ if(k) localStorage.setItem('gdk',k); else k=localStorage.getItem('gdk')||''; }catch(e){} return k; })();
+var WHO='', ZOOM=1;
+// 跟 Google 試算表要資料／寫資料（帶專屬密碼；密碼不放在程式裡，只在你的網址 # 後面與這支手機上）
+function api(body, ok, fail){
+  body.k=K;
+  fetch(API,{method:'POST',body:JSON.stringify(body)}).then(function(r){ return r.json(); })
+    .then(function(j){ if(j.ok) ok(j); else (fail||function(){})(new Error(j.err||'失敗')); })
+    .catch(function(e){ (fail||function(){})(new Error('網路連不上，請稍後再試')); });
+}
+var DATA=null, FILTER='0', DFILTER='all', OPEN=null, PICK={}, PENDING=0;
+function lv(s){ if(s.indexOf('✕')===0)return 0; if(s.indexOf('◐')===0)return 1; if(s.indexOf('✓')===0)return 2; if(s.indexOf('○')===0)return 3; return 4; }
+function money(n){ return '$'+Number(n||0).toLocaleString('en-US'); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function hh(row){ return DATA.list.filter(function(x){return x.row===row;})[0]; }
+function isDesk(){ return window.matchMedia('(min-width:900px)').matches; }
+function rowUrl(row){ return DATA.sheetUrl+'#gid='+DATA.respGid+'&range=A'+row; }
+function tagsHtml(t){ return String(t||'').split(/　+/).filter(Boolean).map(function(x){ return '<span class="tag'+(/大功德主/.test(x)?' big':'')+'">'+esc(x)+'</span>'; }).join(''); }
+function amtText(h){ var due=h.fixed+(Number(h.sui)||0); return h.needSui&&h.sui===''?(h.fixed?money(h.fixed)+'＋隨喜':'隨喜'):money(due); }
+function counts(){ var c=[0,0,0,0]; DATA.list.forEach(function(h){var l=lv(h.status); if(l<4)c[l]++;}); return c; }
+function match(h,q){ return (h.contact+h.tags+h.last3+'#'+h.row).indexOf(q)>=0; }
+function eventName(){ return DATA.title.replace(/^💰\s*/,'').replace(/\s*功德帳$/,''); }
+function num(v){ v=String(v==null?'':v).replace(/[,\s$]/g,''); return v===''?'':Number(v); }
+function today(){ var d=new Date(); return (d.getMonth()+1)+'/'+d.getDate(); }
+
+function load(d){ DATA=d; render(); }
+function loadResp(j){ if(!WHO){ WHO=j.who; initZoom(); } load(j.data); }
+function render(){ if(!DATA) return; if(isDesk()) renderDesk(); else renderMobile(); }
+
+/* ── 編輯表單 ── */
+function formHtml(h, desk){
+  var due=h.fixed+(Number(h.sui)||0), p=PICK[h.row]||{m:h.method&&h.method!=='免收'?h.method:'匯款'};
+  return '<div class="'+(desk?'dform':'form')+'" onclick="event.stopPropagation()">'
+    +(h.needSui?'<label class="field">隨喜金額<input id="sui" inputmode="numeric" value="'+(h.sui===''?'':h.sui)+'" placeholder="輸入隨喜" oninput="upd('+h.row+')"></label>':'')
+    +'<label class="field">實收金額<input id="paidIn" inputmode="numeric" value="'+(h.paid!==''?h.paid:due)+'"></label>'
+    +'<div class="btns"><button class="btn'+(p.m==='匯款'?' sel':'')+'" onclick="pick('+h.row+',\'匯款\')">匯款</button><button class="btn'+(p.m==='現金'?' sel':'')+'" onclick="pick('+h.row+',\'現金\')">現金</button></div>'
+    +(p.m==='匯款'?'<label class="field">匯款末 3 碼<input id="last3" inputmode="numeric" maxlength="5" value="'+esc(h.last3)+'"></label>':'')
+    +'<button class="save" onclick="save('+h.row+')">記收款</button>'
+    +'<button class="waive" onclick="waive('+h.row+')">這戶免收</button></div>';
+}
+function toggle(row){ OPEN=OPEN===row?null:row; render(); }
+function pick(row,m){ PICK[row]={m:m}; render(); }
+function upd(row){ var h=hh(row); var s=document.getElementById('sui').value; document.getElementById('paidIn').value=h.fixed+(Number(s)||0); }
+function busy(t){ var m=document.getElementById('msg'); m.textContent=t; m.style.background=/^✕/.test(t)?'#8f1d16':'#17603e'; m.style.display='block'; }
+function done(t){ var m=document.getElementById('msg'); m.textContent=t; m.style.background='#17603e'; m.style.display='block'; clearTimeout(done.t); done.t=setTimeout(function(){m.style.display='none';},1500); }
+
+/* ── 儲存：先在畫面上更新（不用等），背景再寫進試算表；失敗就還原並提醒 ── */
+function statusOf(h){
+  if(h.method==='免收') return '○ 免收';
+  if(!h.fixed&&!h.needSui) return '—';
+  if(!Number(h.paid)) return '✕ 未繳';
+  if(h.needSui&&h.sui==='') return '◐ 隨喜待填';
+  return Number(h.paid)>=h.fixed+(Number(h.sui)||0)?'✓ 已繳清':'◐ 部分';
+}
+function recalc(){
+  var due=0, paid=0, unpaid=0;
+  DATA.list.forEach(function(h){ if(lv(h.status)===4||h.method==='免收') return;
+    due+=h.fixed+(Number(h.sui)||0); paid+=Number(h.paid)||0; if(h.diff<0) unpaid+=-h.diff; });
+  DATA.due=money(due); DATA.paid=money(paid); DATA.unpaid=money(unpaid); DATA.ratio=due?paid/due:0;
+}
+function syncBadge(){ document.getElementById('sync').style.display=PENDING?'block':'none'; }
+function apply(row, paid, sui, method, last3){
+  var h=hh(row), before=JSON.stringify(h);
+  if(method==='免收'){ h.paid=''; h.method='免收'; }
+  else { if(h.needSui) h.sui=sui; h.paid=paid; h.method=paid===''?'':method; h.last3=method==='匯款'?last3:''; }
+  h.date=today();
+  h.status=statusOf(h);
+  h.diff=h.method==='免收'?0:(Number(h.paid)||0)-h.fixed-(Number(h.sui)||0);
+  OPEN=null; recalc(); render(); done(method==='免收'?'✓ 已設為免收':'✓ 已記錄');
+  PENDING++; syncBadge();
+  api({a:'pay', row:row, line:h.line, paid:method==='免收'?'':paid, sui:method==='免收'?'':(h.needSui?sui:h.sui), method:h.method, last3:h.last3},
+    function(j){ PENDING--; if(j.r&&j.r.line) h.line=j.r.line; syncBadge(); },
+    function(e){ PENDING--; syncBadge();
+      var old=JSON.parse(before); for(var key in old) h[key]=old[key]; recalc(); render();
+      busy('✕ 剛才那筆沒有存到（'+e.message+'），已還原，請再按一次');
+      setTimeout(function(){ document.getElementById('msg').style.display='none'; },5000); });
+}
+function save(row){ var h=hh(row), s=document.getElementById('sui'), l=document.getElementById('last3'), m=(PICK[row]||{}).m||(h.method&&h.method!=='免收'?h.method:'匯款');
+  apply(row, num(document.getElementById('paidIn').value), s?num(s.value):h.sui, m, l?l.value.trim():''); }
+function waive(row){ if(!confirm('確定這戶免收？')) return; apply(row,'','','免收',''); }
+// 每 2 分鐘、以及回到這個頁面時，悄悄跟試算表同步一次（別人改的也看得到）
+function refresh(){ if(!K||PENDING||OPEN!==null) return; api({a:'get'}, function(j){ if(!PENDING&&OPEN===null) loadResp(j); }); }
+setInterval(refresh, 120000);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) refresh(); });
+
+/* ── 手機版 ── */
+// 卡片右上角金額：未繳＝應收；部分＝應收（上）＋已實收（下）；已繳＝已實收
+function mAmt(h,l){
+  if(l===0) return '應收 '+amtText(h);
+  if(l===1) return '<div>應收 '+amtText(h)+'</div><div>已實收 '+money(h.paid)+'</div>';
+  if(l===2) return '已實收 '+money(h.paid);
+  return amtText(h);
+}
+function renderMobile(){
+  document.getElementById('mtitle').textContent='💰 '+eventName()+'　功德帳';
+  document.getElementById('mpaid').textContent=DATA.paid; document.getElementById('mdue').textContent=DATA.due; document.getElementById('munpaid').textContent=DATA.unpaid;
+  document.getElementById('mbar').style.width=Math.round(Math.min(1,DATA.ratio)*100)+'%';
+  var c=counts(), tb=document.querySelectorAll('#mtabs .tab');
+  tb[0].textContent='未繳 '+c[0]; tb[1].textContent='部分 '+c[1]; tb[2].textContent='已繳 '+(c[2]+c[3]); tb[3].textContent='全部 '+(c[0]+c[1]+c[2]+c[3]);
+  var q=document.getElementById('mq').value.trim(), html='';
+  var items=DATA.list.filter(function(h){ var l=lv(h.status); if(l===4) return false;
+    if(q) return match(h,q); if(FILTER==='all') return true; if(FILTER==='2') return l===2||l===3; return String(l)===FILTER; });
+  if(!items.length) html='<div class="empty">'+(q?'找不到符合的報名':'這一類目前沒有')+'</div>';
+  items.forEach(function(h){ var l=lv(h.status), open=OPEN===h.row;
+    html+='<div class="card'+(open?' open':'')+'" onclick="toggle('+h.row+')">'
+      +'<div class="row"><span class="name">'+esc(h.contact)+' <a class="rowno" href="'+rowUrl(h.row)+'" target="_blank" onclick="event.stopPropagation()">#'+h.row+' 📄</a></span><span class="amt'+(h.big?' g':'')+'">'+mAmt(h,l)+'</span></div>'
+      +'<div class="row" style="margin-top:6px;justify-content:flex-start"><span class="chip s'+l+'">'+esc(h.status)+'</span>'+(h.big?'<span class="chip gold">大功德主</span>':'')+'</div>'
+      +'<div class="tags">'+tagsHtml(h.tags)+'</div>'
+      +(h.paid!==''?'<div class="small">已記：'+money(h.paid)+(h.method?'・'+esc(h.method):'')+(h.last3?' '+esc(h.last3):'')+(h.date?'・'+esc(h.date):'')+'</div>':'')
+      +(open?formHtml(h,false):'')+'</div>'; });
+  document.getElementById('mlist').innerHTML=html;
+}
+
+/* ── 電腦版 ── */
+function renderDesk(){
+  document.getElementById('dtitle').textContent='💰 '+eventName()+'　功德帳';
+  document.getElementById('sheetLink').href=DATA.sheetUrl+'#gid='+DATA.ledgerGid;
+  var c=counts(), all=c[0]+c[1]+c[2]+c[3];
+  var pills=[['all','全部 '+all,'all'],['0','✕ 未繳 '+c[0],'s0'],['1','◐ 部分 '+c[1],'s1'],['2','✓ 已繳 '+(c[2]+c[3]),'s2']];
+  document.getElementById('dpills').innerHTML=pills.map(function(p){ return '<button class="pill '+p[2]+(DFILTER===p[0]?' on':'')+'" onclick="dfilter(\''+p[0]+'\')">'+p[1]+'</button>'; }).join('');
+  document.getElementById('dkpis').innerHTML=
+     '<div class="kpi"><div class="l">應收合計</div><div class="v">'+esc(DATA.due)+'</div><div class="s">'+esc(DATA.dueSub)+'</div></div>'
+    +'<div class="kpi"><div class="l">已收</div><div class="v" style="color:#17603e">'+esc(DATA.paid)+'</div><div class="pbar"><div style="width:'+Math.round(Math.min(1,DATA.ratio)*100)+'%"></div></div><div class="s">'+Math.round(DATA.ratio*100)+'%</div></div>'
+    +'<div class="kpi"><div class="l">尚未收</div><div class="v" style="color:#8f1d16">'+esc(DATA.unpaid)+'</div><div class="s">'+esc(DATA.unpaidSub)+'</div></div>'
+    +'<div class="kpi goldk"><div class="l" style="font-weight:700">大功德主</div><div class="v">'+esc(DATA.bigAmt)+'</div><div class="s">'+esc(DATA.bigSub)+'</div></div>';
+  var mx='<tr><th>項目</th><th class="g">大功德主（含在 $20,000 內）</th><th>中牌位 $2,000</th><th>小牌位 隨喜</th><th>中牌位金額</th></tr>';
+  DATA.matrix.forEach(function(r){
+    var cell=function(v,g){ var dim=(v==='—'||v==='$0'); return '<td class="'+(g?'g ':'')+(dim&&!r.total?'dim':'')+'">'+esc(v)+'</td>'; };
+    mx+='<tr class="'+(r.total?'tot':'')+'"><td>'+esc(r.cat)+'</td>'+cell(r.big,!r.total)+cell(r.mid)+cell(r.small)+cell(r.amt)+'</tr>'; });
+  document.getElementById('dmx').innerHTML=mx;
+  var q=document.getElementById('dq').value.trim();
+  var items=DATA.list.filter(function(h){ var l=lv(h.status); if(l===4) return false;
+    if(q) return match(h,q); if(DFILTER==='all') return true; if(DFILTER==='2') return l===2||l===3; return String(l)===DFILTER; });
+  var t='<tr><th>狀態</th><th>連絡人</th><th>牌位</th><th style="text-align:right">固定應收</th><th style="text-align:right">隨喜 ✍</th><th style="text-align:right">實收 ✍</th><th style="text-align:right">差額</th><th>方式 ✍</th><th>收款日 ✍</th><th>備註</th></tr>';
+  if(!items.length) t+='<tr><td colspan="10" class="empty">'+(q?'找不到符合的報名':'這一類目前沒有')+'</td></tr>';
+  items.forEach(function(h){ var l=lv(h.status), waived=l===3;
+    var noDue=!h.fixed&&h.paid==='', diffCls=(waived||noDue)?'mute':(h.diff<0?'neg':'ok'), diffTxt=waived?'0':(noDue?'—':(h.diff<0?'−'+money(-h.diff):(h.diff>0?'+'+money(h.diff):'0')));
+    t+='<tr class="r" onclick="toggle('+h.row+')">'
+      +'<td><span class="chip s'+l+'">'+esc(h.status)+'</span></td>'
+      +'<td><div class="who">'+esc(h.contact)+'</div><a class="rowno" href="'+rowUrl(h.row)+'" target="_blank" onclick="event.stopPropagation()">#'+h.row+' 📄</a></td>'
+      +'<td>'+tagsHtml(h.tags)+'</td>'
+      +'<td class="n'+(h.big?' bigc':'')+'"'+(waived?' style="color:#8a8099;text-decoration:line-through"':'')+'>'+(h.fixed?money(h.fixed):(h.needSui?'<span style="color:#6e5000">隨喜</span>':'—'))+'</td>'
+      +'<td class="n in'+(h.sui===''?' mute':'')+'">'+(h.sui===''?(h.needSui?'<span style="color:#6e5000">待填</span>':'—'):money(h.sui))+'</td>'
+      +'<td class="n in">'+(waived?'免收':(h.paid===''?'':money(h.paid)))+'</td>'
+      +'<td class="n '+diffCls+'">'+diffTxt+'</td>'
+      +'<td class="in">'+esc(h.method)+(h.last3?' '+esc(h.last3):'')+'</td>'
+      +'<td class="in">'+esc(h.date)+'</td>'
+      +'<td style="font-size:14px;color:#6b5a80">'+esc(h.note)+'</td></tr>';
+    if(OPEN===h.row) t+='<tr class="ed"><td colspan="10">'+formHtml(h,true)+'</td></tr>'; });
+  document.getElementById('dhh').innerHTML=t;
+}
+function dfilter(f){ DFILTER=f; render(); }
+
+document.querySelectorAll('#mtabs .tab').forEach(function(b){ b.onclick=function(){ document.querySelectorAll('#mtabs .tab').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); FILTER=b.getAttribute('data-f'); render(); }; });
+document.getElementById('mq').oninput=render;
+document.getElementById('dq').oninput=render;
+window.matchMedia('(min-width:900px)').addListener(render);
+// ── 字級：全部人一樣（ZOOM）；Scott 會看到試看列，可切換 5 種比例
+function setZoom(z){ document.getElementById('m').style.zoom=z;
+  document.querySelectorAll('#zbtns button').forEach(function(b){ var on=Number(b.getAttribute('data-z'))===z; b.style.background=on?'#4b2470':'#fff'; b.style.color=on?'#fff':'#4b2470'; });
+  try{ localStorage.setItem('ledgerZoom',z); }catch(e){} }
+function initZoom(){
+  if(WHO==='Scott'){
+    document.getElementById('zbar').style.display='block';
+    document.getElementById('zbtns').innerHTML=[1,1.1,1.2,1.3,1.4].map(function(z,i){ return '<button data-z="'+z+'" onclick="setZoom('+z+')" style="flex:1;height:40px;border-radius:10px;border:1px solid #4b2470;font-size:14px;font-weight:700">'+Math.round(z*100)+'%</button>'; }).join('');
+    var saved=1; try{ saved=Number(localStorage.getItem('ledgerZoom'))||1; }catch(e){}
+    setZoom(saved);
+  } else { document.getElementById('m').style.zoom=ZOOM; }
+}
+function showGate(t){ document.getElementById('m').style.display='none'; document.getElementById('d').style.display='none'; var g=document.getElementById('gate'); if(t) g.innerHTML=t; g.style.display='block'; }
+if(!K) showGate();
+else api({a:'get'}, loadResp, function(e){ if(/權限/.test(e.message)) showGate('🙏 '+esc(e.message)); else document.getElementById('mlist').innerHTML=document.getElementById('dhh').innerHTML='<div class="empty">讀取失敗：'+esc(e.message)+'</div>'; });
+</script>
+</body>
+</html>
