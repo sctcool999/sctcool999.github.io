@@ -111,7 +111,7 @@ button{font-family:inherit;cursor:pointer}
 <!-- 手機版 -->
 <div id="gate">🙏 請用 Scott 給你的<b>專屬連結</b>打開功德帳。</div>
 <div id="m">
-  <div id="zbar" style="display:none;background:#fff8dc;border-bottom:1px solid #e9d48a;padding:8px 10px;font-size:13px;color:#6b4a12"><b>字級試看</b>（只有你看得到）<div id="zbtns" style="display:flex;gap:6px;margin-top:6px"></div></div>
+  <div id="zbar" style="display:none;background:#fff8dc;border-bottom:1px solid #e9d48a;padding:8px 10px;font-size:13px;color:#6b4a12"><b>字級試看</b><span id="zhint">（只有你和師父看得到）</span><div id="zbtns" style="display:flex;gap:6px;margin-top:6px"></div></div>
   <div class="top">
     <div class="title" id="mtitle">💰 功德帳</div>
     <div class="money"><span id="mpaid">—</span> <small>／ <span id="mdue">—</span>　未收 <span id="munpaid">—</span></small></div>
@@ -314,7 +314,8 @@ function setZoom(z){ document.getElementById('m').style.zoom=z;
   document.querySelectorAll('#zbtns button').forEach(function(b){ var on=Number(b.getAttribute('data-z'))===z; b.style.background=on?'#4b2470':'#fff'; b.style.color=on?'#fff':'#4b2470'; });
   try{ localStorage.setItem('ledgerZoom',z); }catch(e){} }
 function initZoom(){
-  if(WHO==='Scott'){
+  if(WHO==='Scott'||WHO==='慧果師父'){   // 試看期間：師父也看得到，選定後再拿掉
+    if(WHO!=='Scott') document.getElementById('zhint').textContent='（請點看看，哪個字最清楚，告訴 Scott）';
     document.getElementById('zbar').style.display='block';
     document.getElementById('zbtns').innerHTML=[1,1.1,1.2,1.3,1.4].map(function(z,i){ return '<button data-z="'+z+'" onclick="setZoom('+z+')" style="flex:1;height:40px;border-radius:10px;border:1px solid #4b2470;font-size:14px;font-weight:700">'+Math.round(z*100)+'%</button>'; }).join('');
     var saved=1; try{ saved=Number(localStorage.getItem('ledgerZoom'))||1; }catch(e){}
