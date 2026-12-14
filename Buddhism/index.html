@@ -105,6 +105,12 @@ button{font-family:inherit;cursor:pointer}
 #rf{display:none;position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:none;background:#4b2470;color:#fff;font-size:26px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:30}
 @media (display-mode: standalone){#rf{display:block}}
 @media print{#rf{display:none!important}}
+.evsw{display:none;gap:6px;margin-bottom:8px}
+.evsw button{height:34px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-size:15px;font-weight:800}
+.evsw button.on{background:#fff;color:#4b2470;border-color:#fff}
+#d .evsw{margin-bottom:0}
+#d .evsw button{border-color:#4b2470;color:#4b2470}
+#d .evsw button.on{background:#4b2470;color:#fff}
 </style>
 </head>
 <body>
@@ -113,6 +119,7 @@ button{font-family:inherit;cursor:pointer}
 <div id="m">
   <div id="zbar" style="display:none;background:#fff8dc;border-bottom:1px solid #e9d48a;padding:8px 10px;font-size:13px;color:#6b4a12"><b>字級試看</b><span id="zhint">（只有你和師父看得到）</span><div id="zbtns" style="display:flex;gap:6px;margin-top:6px"></div></div>
   <div class="top">
+    <div class="evsw" id="mev"></div>
     <div class="title" id="mtitle">💰 功德帳</div>
     <div class="money"><span id="mpaid">—</span> <small>／ <span id="mdue">—</span>　未收 <span id="munpaid">—</span></small></div>
     <div class="bar"><div id="mbar" style="width:0%"></div></div>
@@ -131,6 +138,7 @@ button{font-family:inherit;cursor:pointer}
   <div class="head">
     <div style="display:flex;flex-direction:column;gap:6px">
       <div class="sub">點任何一戶可以記收款　｜　<a id="sheetLink" href="#" target="_blank">📄 打開 Google Sheet 功德帳</a></div>
+      <div class="evsw" id="dev"></div>
       <h1 id="dtitle">💰 功德帳</h1>
     </div>
     <div class="pills" id="dpills"></div>
@@ -154,10 +162,11 @@ button{font-family:inherit;cursor:pointer}
 <script>
 var API='https://script.google.com/macros/s/AKfycbz7t28GjVOQh-u1bHLUO9orgrW6hBppYKy3advVkKUWNfG-lFNZhXtR6N0ojNVWa78/exec';
 var K=(function(){ var m=location.hash.match(/k=([0-9a-f]{32})/); var k=m?m[1]:''; try{ if(k) localStorage.setItem('gdk',k); else k=localStorage.getItem('gdk')||''; }catch(e){} return k; })();
+var EV=(function(){ var m=location.hash.match(/ev=(\w+)/); var e=m?m[1]:''; try{ if(e) localStorage.setItem('gdev',e); else e=localStorage.getItem('gdev')||''; }catch(x){} return e; })();
 var WHO='', ZOOM=1;
 // 跟 Google 試算表要資料／寫資料（帶專屬密碼；密碼不放在程式裡，只在你的網址 # 後面與這支手機上）
 function api(body, ok, fail){
-  body.k=K;
+  body.k=K; if(EV) body.ev=EV;
   fetch(API,{method:'POST',body:JSON.stringify(body)}).then(function(r){ return r.json(); })
     .then(function(j){ if(j.ok) ok(j); else (fail||function(){})(new Error(j.err||'失敗')); })
     .catch(function(e){ (fail||function(){})(new Error('網路連不上，請稍後再試')); });
@@ -177,7 +186,18 @@ function eventName(){ return DATA.title.replace(/^💰\s*/,'').replace(/\s*功�
 function num(v){ v=String(v==null?'':v).replace(/[,\s$]/g,''); return v===''?'':Number(v); }
 function today(){ var d=new Date(); return (d.getMonth()+1)+'/'+d.getDate(); }
 
-function load(d){ DATA=d; render(); }
+function load(d){ if(EV&&d.ev&&d.ev!==EV) return; DATA=d; EV=d.ev||EV; renderEv(); render(); }
+// 梁皇／水懺 切換（兩場以上才出現）
+function renderEv(){
+  var evs=DATA.events||[], h=evs.length>1?evs.map(function(e){ return '<button class="'+(e.id===DATA.ev?'on':'')+'" onclick="setEv(\''+e.id+'\')">'+esc(e.name)+'</button>'; }).join(''):'';
+  ['mev','dev'].forEach(function(id){ var el=document.getElementById(id); el.innerHTML=h; el.style.display=h?'flex':'none'; });
+}
+function setEv(id){
+  if(id===EV||PENDING) return;
+  EV=id; OPEN=null; try{ localStorage.setItem('gdev',id); history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/&ev=\w+/,'')+(id!=='liang'?'&ev='+id:'')); }catch(x){}
+  document.getElementById('mlist').innerHTML=document.getElementById('dhh').innerHTML='<div class="empty">讀取中…</div>';
+  api({a:'get'}, loadResp, function(e){ document.getElementById('mlist').innerHTML=document.getElementById('dhh').innerHTML='<div class="empty">讀取失敗：'+esc(e.message)+'</div>'; });
+}
 function loadResp(j){ if(!WHO){ WHO=j.who; initZoom(); } load(j.data); }
 function render(){ if(!DATA) return; if(isDesk()) renderDesk(); else renderMobile(); }
 
