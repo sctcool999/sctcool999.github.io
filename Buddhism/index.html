@@ -194,7 +194,7 @@ function renderEv(){
 }
 function setEv(id){
   if(id===EV||PENDING) return;
-  EV=id; OPEN=null; try{ localStorage.setItem('gdev',id); history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/&ev=\w+/,'')+(id!=='liang'?'&ev='+id:'')); }catch(x){}
+  EV=id; OPEN=null; try{ localStorage.setItem('gdev',id); if(location.hash) history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/&ev=\w+/,'')+(id!=='liang'?'&ev='+id:'')); }catch(x){}
   document.getElementById('mlist').innerHTML=document.getElementById('dhh').innerHTML='<div class="empty">讀取中…</div>';
   api({a:'get'}, loadResp, function(e){ document.getElementById('mlist').innerHTML=document.getElementById('dhh').innerHTML='<div class="empty">讀取失敗：'+esc(e.message)+'</div>'; });
 }
