@@ -145,7 +145,7 @@ button{font-family:inherit;cursor:pointer}
   </div>
   <div class="kpis" id="dkpis"></div>
   <div style="display:flex;flex-direction:column;gap:10px">
-    <div class="sec">牌位總覽</div>
+    <div class="sec" id="dmxt">牌位總覽</div>
     <table class="mx" id="dmx"></table>
   </div>
   <div style="display:flex;flex-direction:column;gap:10px">
@@ -303,6 +303,7 @@ function renderDesk(){
     var cell=function(v,g){ var dim=(v==='—'||v==='$0'); return '<td class="'+(g?'g ':'')+(dim&&!r.total?'dim':'')+'">'+esc(v)+'</td>'; };
     mx+='<tr class="'+(r.total?'tot':'')+'"><td>'+esc(r.cat)+'</td>'+cell(r.big,!r.total)+cell(r.mid)+cell(r.small)+cell(r.amt)+'</tr>'; });
   document.getElementById('dmx').innerHTML=mx;
+  document.getElementById('dmxt').textContent=(DATA.bigLabel==='蠟燭燈'?'燈位總覽':'牌位總覽');
   var q=document.getElementById('dq').value.trim();
   var items=DATA.list.filter(function(h){ var l=lv(h.status); if(l===4) return false;
     if(q) return match(h,q); if(DFILTER==='all') return true; if(DFILTER==='2') return l===2||l===3; return String(l)===DFILTER; });
