@@ -296,9 +296,9 @@ function renderDesk(){
      '<div class="kpi"><div class="l">應收合計</div><div class="v">'+esc(DATA.due)+'</div><div class="s">'+esc(DATA.dueSub)+'</div></div>'
     +'<div class="kpi"><div class="l">已收</div><div class="v" style="color:#17603e">'+esc(DATA.paid)+'</div><div class="pbar"><div style="width:'+Math.round(Math.min(1,DATA.ratio)*100)+'%"></div></div><div class="s">'+Math.round(DATA.ratio*100)+'%</div></div>'
     +'<div class="kpi"><div class="l">尚未收</div><div class="v" style="color:#8f1d16">'+esc(DATA.unpaid)+'</div><div class="s">'+esc(DATA.unpaidSub)+'</div></div>'
-    +'<div class="kpi goldk"><div class="l" style="font-weight:700">大功德主</div><div class="v">'+esc(DATA.bigAmt)+'</div><div class="s">'+esc(DATA.bigSub)+'</div></div>';
+    +'<div class="kpi goldk"><div class="l" style="font-weight:700">'+esc(DATA.bigLabel||'大功德主')+'</div><div class="v">'+esc(DATA.bigAmt)+'</div><div class="s">'+esc(DATA.bigSub)+'</div></div>';
   var mh=DATA.mxHead&&DATA.mxHead[0]?DATA.mxHead:['大功德主（含在 $20,000 內）','中牌位 $2,000'];
-  var mx='<tr><th>項目</th><th class="g">'+esc(mh[0])+'</th><th>'+esc(mh[1])+'</th><th>小牌位 隨喜</th><th>中牌位金額</th></tr>';
+  var mx='<tr><th>項目</th><th class="g">'+esc(mh[0])+'</th><th>'+esc(mh[1])+'</th><th>'+esc(mh[2]!==undefined?mh[2]:'小牌位 隨喜')+'</th><th>'+esc(mh[3]||'中牌位金額')+'</th></tr>';
   DATA.matrix.forEach(function(r){
     var cell=function(v,g){ var dim=(v==='—'||v==='$0'); return '<td class="'+(g?'g ':'')+(dim&&!r.total?'dim':'')+'">'+esc(v)+'</td>'; };
     mx+='<tr class="'+(r.total?'tot':'')+'"><td>'+esc(r.cat)+'</td>'+cell(r.big,!r.total)+cell(r.mid)+cell(r.small)+cell(r.amt)+'</tr>'; });
