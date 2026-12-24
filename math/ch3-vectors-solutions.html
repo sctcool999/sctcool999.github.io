@@ -249,6 +249,7 @@ table.fixt th{background:#efe6fa;font-family:var(--kai)}
 :root{--ay:#ff0;--ag:#0f0;--ao:#ff8000;--ar:#f00;--al:#000}
 /* PDF 換頁處的標註，在連續的網頁上多留一點空間 */
 @media screen and (min-width:761px){.agap{margin-top:var(--g)!important}}
+@media screen and (min-width:761px){.doc .katex-display{overflow:visible}}
 @media screen and (max-width:760px){
   /* 標註（手機）：圖示跟著頁碼標籤或該行行首，紅字接在該行後面 */
   .am{pointer-events:auto}
@@ -265,35 +266,7 @@ table.fixt th{background:#efe6fa;font-family:var(--kai)}
   .am.an-f.alb{font-size:10px;vertical-align:.45em;margin-right:2px;line-height:1;white-space:nowrap}
   .kbox svg[style*="position:absolute"]{position:static!important;display:block;margin:2mm auto}
   .aend{white-space:normal;margin-left:6px} .aend.lk{margin-left:30px}
-}
-/* ===== 網頁：深色底；列印／轉 PDF：維持白底（以下只作用在螢幕）===== */
-@media screen{
-:root{--pur:#7d4bb3;--pbg:#1b1723;--pline:#6f569a;--hy:#8c7e00;--ay:#8c7e00;--ag:#0b7d2a;--ao:#a85400;--ar:#ff6060;--al:#e2e0ea;--a008040:#3ecb85;--a0096ff:#4db2ff;--a003492:#6f9dff;--fg:#ecebe6;color-scheme:dark}
-html,body{background:#0c0d0e;color:var(--fg)}
-.doc{background:#141517;color:var(--fg);box-shadow:0 0 0 1px #26282b}
-.kbox,.ex,.tag{border-color:#a9a6b3} .fill{border-color:#cfcdd6}
-.doc [style*="solid #000"]{border-color:#a9a6b3!important}
-h2.sect{background:#271c37;border-color:#9B5DE5;color:#efe4fc} h3.kp{color:#c9a9f3;border-color:#6f569a}
-.sol .a,.sol .sn,.sol b.a,b.a,b.sn{color:#c39bf5!important} .sol .a .katex{color:inherit}
-.tg.th{color:#a9c1ff;background:#1d2947} .tg.tk{color:#84dba9;background:#15321f} .tg.nt{color:#ff9fcd;background:#3b1a2b} .tg.fx,.fxn{color:#ff9d90;background:#3d1d19} .tg.bc{color:#cdaef5;background:#2b1f3d}
-.sol .mh{color:#cdb0f5} .sol .ng{color:#9a9a9a} .sol .vf,.subt{color:#bdbbc6}
-.sol table.st2 th,.sol table.st2 td{border-color:#6b5791} .sol table.st2 th{background:#2a2039}
-table.fixt th,table.fixt td{border-color:#4a4a50} table.fixt th{background:#271c37}
-.thbox{background:#1a2235} .ntbox{background:#331a27} .hlb{background:var(--hy)}
-.cover{border-color:#6f569a}
-.rn,.rbr-t{color:var(--ar)} .ru,.rbb,.annot{border-color:var(--ar)} .rb{outline-color:var(--ar)} .katex .ru1 .underline-line{border-color:var(--ar)}
-.doc svg:not(.katex svg){fill:var(--fg);color:var(--fg)}
-.doc svg [stroke="#000"],.doc svg [stroke="#333"],.doc svg [stroke="#555"],.doc svg [stroke="#444"],.doc svg [stroke="#222"]{stroke:#e2e0ea}
-.doc svg [fill="#000"],.doc svg [fill="#333"],.doc svg [fill="#555"],.doc svg [fill="#222"],.doc svg [fill="#444"]{fill:var(--fg)}
-.doc svg [stroke="#6a3d9a"],.doc svg [stroke="#4a2a70"]{stroke:#b98bf2} .doc svg [fill="#6a3d9a"],.doc svg [fill="#4a2a70"]{fill:#c39bf5}
-.doc svg [stroke="#bbb"],.doc svg [stroke="#ccc"],.doc svg [stroke="#ddd"],.doc svg [stroke="#aaa"]{stroke:#5b5b63}
-.doc svg [fill="#f3ecfb"],.doc svg [fill="#f0e8fa"]{fill:#2b2040} .doc svg [fill="#d6cff4"]{fill:#453873} .doc svg :not(text)[fill="#e4e4e4"],.doc svg :not(text)[fill="#eee"],.doc svg :not(text)[fill="#ddd"]{fill:#34353a}
-.doc svg :not(text):not(g)[fill="#bbb"],.doc svg :not(text):not(g)[fill="#aaa"],.doc svg :not(text):not(g)[fill="#999"],.doc svg :not(text):not(g)[fill="#ccc"]{fill:#55565e}
-.doc svg [stroke="#008040"]{stroke:#3ecb85} .doc svg [stroke="#003391"]{stroke:#6f9dff} .doc svg [fill="#e00000"]{fill:var(--ar)}
-marker [fill="#000"],marker :not([fill]){fill:#e2e0ea} marker [fill="#6a3d9a"]{fill:#b98bf2}
-.centfig img{mix-blend-mode:screen}
-.centfig img,.an-i.inv,.mk-chkb{filter:invert(1) hue-rotate(180deg)}
-#rfBtn{background:#7d4bb3}
+  .doc .katex-display{padding-top:4px;padding-bottom:9px;margin-bottom:-3px}
 }
 
 </style>
