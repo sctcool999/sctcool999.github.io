@@ -225,11 +225,6 @@ table.fixt th{background:#efe6fa;font-family:var(--kai)}
   .ex [style*="grid-template-columns"],.prac [style*="grid-template-columns"]{display:flex!important;flex-wrap:wrap;gap:1mm 4mm}
   .ex [style*="display:flex"]{flex-wrap:wrap}
 }
-/* 重點補充 */
-.suppfig{text-align:center;margin:1.5mm 0}
-.suppfig svg{width:92mm;height:auto;display:block;margin:0 auto}
-.supp .katex-display{padding-bottom:4px}
-@media screen and (max-width:760px){ .suppfig svg{width:100%} }
 #rfBtn{display:none;position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:0;background:#6a3d9a;color:#fff;font-size:24px;line-height:48px;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:99;cursor:pointer}
 @media print{ #rfBtn{display:none!important} }
 @media print{ body{background:none;padding:0 1px 0 0} .doc{box-sizing:content-box;width:163mm;padding-left:12mm} }
@@ -1437,31 +1432,6 @@ table.fixt th{background:#efe6fa;font-family:var(--kai)}
     <div class="ind1">$\vv{a}$ 在 $\vv{b}$ 上的正射影 <span class="nw">$=\dfrac{\vv{a}\cdot\vv{b}}{|\vv{b}|^2}\vv{b}$。</span></div></div><svg viewBox="0 0 160 90" style="width:100%"><g stroke="#000" stroke-width="1.2" fill="none"><line x1="10" y1="80" x2="150" y2="80" marker-end="url(#ahs)"/><line x1="10" y1="80" x2="110" y2="10" marker-end="url(#ahs)"/><line x1="110" y1="10" x2="110" y2="80" stroke-dasharray="2 2"/><line x1="10" y1="80" x2="110" y2="80" stroke-width="2.4" marker-end="url(#ahs)"/></g>
 <g font-family="Times New Roman,YuMing" font-style="italic" font-weight="bold" font-size="12"><text x="52" y="38">a</text><text x="30" y="76">θ</text><text x="140" y="74">b</text></g></svg></div>
   </div></div>
-<!-- 重點 2 補充：正射影、投影量、投影點 -->
-<div class="supp"><h3 class="kp">重點 2 補充　正射影、投影量、投影點</h3>
-<div class="sol"><div>$\vv{a}$ 與 $\vv{b}$ 共起點 <span class="nw">$O$，</span>夾角為 <span class="nw">$\theta$。</span>從 $\vv{a}$ 的終點向 $\vv{b}$ 所在的直線作垂線（圖中綠色線段），垂足為 <span class="nw">$H$。</span></div>
-<div class="suppfig"><svg viewBox="0 10 320 162" role="img" aria-label="向量 a 在向量 b 上的正射影、投影量與投影點"><g stroke="#000" stroke-width="1.3" fill="none"><line x1="40" y1="120" x2="280" y2="120"/><line x1="40" y1="120" x2="193.2" y2="24.3"/><path d="M58 120 A18 18 0 0 0 55.3 110.5" stroke-width=".9"/></g>
-<g fill="#000"><path d="M200 20 L194 28.5 L189.2 20.9 Z"/><path d="M288 120 L278 115.6 L278 124.4 Z"/><circle cx="40" cy="120" r="2"/></g>
-<g stroke="#1d7f47" stroke-width="1.2" fill="none"><line x1="200" y1="24" x2="200" y2="116" stroke-dasharray="3.5 2.6"/><path d="M191 118 V111 H200"/></g>
-<line x1="40" y1="120" x2="188" y2="120" stroke="#6a3d9a" stroke-width="3.2"/><path d="M197 120 L185.5 114.6 L185.5 125.4 Z" fill="#6a3d9a"/><circle cx="200" cy="120" r="3.4" fill="#1d7f47"/>
-<g stroke="#555" stroke-width=".9"><line x1="40" y1="142" x2="40" y2="154"/><line x1="200" y1="142" x2="200" y2="154"/><line x1="40" y1="148" x2="200" y2="148"/></g>
-<g stroke="#6a3d9a" stroke-width=".9" fill="none"><path d="M136 126.6 H152.5 M149.6 124.6 L152.8 126.6 L149.6 128.6"/></g>
-<g font-family="Times New Roman,YuMing" font-size="12"><text x="108" y="66" font-style="italic" font-weight="bold">a</text><text x="62" y="115" font-style="italic" font-weight="bold">θ</text><text x="28" y="124" font-style="italic">O</text><text x="206" y="112" fill="#1d7f47"><tspan font-style="italic">H</tspan>：投影點</text><text x="276" y="110" font-style="italic" font-weight="bold">b</text><text x="96" y="138" fill="#6a3d9a">正射影 <tspan font-style="italic">OH</tspan></text><text x="72" y="166">投影量 |<tspan font-style="italic" font-weight="bold">a</tspan>| cos <tspan font-style="italic">θ</tspan></text></g></svg></div>
-<div>設光線垂直照向 <span class="nw">$\vv{b}$，</span>圖中的紫色箭頭就是 $\vv{a}$ 的<b>影子</b>。三個名稱說的都是這個影子：</div>
-<div><table class="st2"><tr><th>名稱</th><th>問的是</th><th>答案是</th></tr><tr><td>投影量</td><td>影子多長、朝哪一側</td><td>數</td></tr><tr><td>正射影</td><td>影子這個箭頭</td><td>向量</td></tr><tr><td>投影點</td><td>影子的終點在何處</td><td>點</td></tr></table></div>
-<div class="lead"><b class="sn">1. 投影量</b></div>
-<div>圖中的直角三角形，斜邊是 <span class="nw">$|\vv{a}|$，</span>$\theta$ 的鄰邊就是影子，所以投影量 <span class="nw">$=|\vv{a}|\cos\theta$。</span></div>
-<div>題目通常不直接給 <span class="nw">$\theta$，</span>因此改用內積：將 $\vv{a}\cdot\vv{b}=|\vv{a}||\vv{b}|\cos\theta$ 兩邊同除以 <span class="nw">$|\vv{b}|$，</span>\[\boxed{\text{投影量}=|\vv{a}|\cos\theta=\frac{\vv{a}\cdot\vv{b}}{|\vv{b}|}}\]</div>
-<div>投影量的正負由 $\theta$ 決定：<table class="st2"><tr><th>$\theta$</th><th>投影量</th><th>影子的方向</th></tr><tr><td>銳角</td><td>正</td><td>與 $\vv{b}$ 同向（如圖）</td></tr><tr><td>直角</td><td>$0$</td><td>縮成一點</td></tr><tr><td>鈍角</td><td>負</td><td>與 $\vv{b}$ 反向</td></tr></table></div>
-<div class="lead"><b class="sn">2. 正射影</b></div>
-<div>長度與正負已由投影量決定，方向用 $\vv{b}$ 的單位向量 $\dfrac{\vv{b}}{|\vv{b}|}$ 表示，兩者相乘：\[\vv{OH}=\underbrace{\frac{\vv{a}\cdot\vv{b}}{|\vv{b}|}}_{\text{投影量}}\cdot\underbrace{\frac{\vv{b}}{|\vv{b}|}}_{\text{單位向量}}\]\[\boxed{\vv{OH}=\left(\frac{\vv{a}\cdot\vv{b}}{|\vv{b}|^2}\right)\vv{b}}\]</div>
-<div>$\vv{b}$ 前面的係數是一個數，所以正射影必為 $\vv{b}$ 的倍數，與 $\vv{b}$ 平行。</div>
-<div class="lead"><b class="sn">3. 投影點</b></div>
-<div>從起點 $O$ 沿著正射影走到底，就到達 <span class="nw">$H$：</span>\[\boxed{H=O+\vv{OH}}\]</div>
-<div>也就是<b>起點坐標加上正射影的分量</b>。只有當 $O$ 是原點時，$H$ 的坐標才會與正射影的分量相同。</div>
-<div><span class="tg nt">注意</span><b>$\vv{b}$ 只提供方向</b>：把 $\vv{b}$ 同方向拉長或縮短，影子不變，三個結果都不變。</div>
-<div><span class="tg tk">技巧</span><b>垂線段必垂直 $\vv{b}$</b>：它的向量是 <span class="nw">$\vv{a}-\vv{OH}$，</span>所以 <span class="nw">$(\vv{a}-\vv{OH})\cdot\vv{b}=0$，</span>可用來驗算。</div>
-</div></div>
 <div class="card"><div class="keep"><div class="qbody"><div class="qh"><span class="pg">講義 p.3-2-8</span></div><div class="ex"><div class="no">例 1</div><div>在△$ABC$ 中，<span class="nw">$\overline{AB}=4$，</span><span class="nw">$\overline{AC}=6$，</span><span class="nw">$\vv{BC}=8$，</span>$D$ 為 $\overline{BC}$ 中點，求中線 $\overline{AD}$ 的長。<span class="fxn"><b>更正</b> $\overrightarrow{BC}=8$ 應為 $\overline{BC}=8$</span></div></div></div><div class="sol solA"><div><span class="st">詳解</span><span class="tg th">定理</span>中線定理（平行四邊形定理）：延長 $\overline{AD}$ 一倍到 <span class="nw">$E$，</span>$ABEC$ 為平行四邊形，對角線 <span class="nw">$\overline{AE}=2\overline{AD}$、</span><span class="nw">$\overline{BC}$：</span>\[\overline{AE}^2+\overline{BC}^2=2(\overline{AB}^2+\overline{AC}^2)\]</div><div>\[\begin{aligned}(2\overline{AD})^2+64&amp;=2(16+36)=104\\4\overline{AD}^2&amp;=40\\ \overline{AD}&amp;=\sqrt{10}\end{aligned}\]答：<b class="a">$\sqrt{10}$</b></div></div></div><div class="sol solB"><div>向量證明：<span class="nw">$\vv{AD}=\tfrac12(\vv{AB}+\vv{AC})$，</span>\[|\vv{AD}|^2=\tfrac14(16+36+2\vv{AB}\cdot\vv{AC})\]$\vv{AB}\cdot\vv{AC}=\tfrac{16+36-64}2=-6$ ⇒ $|\vv{AD}|^2=\tfrac14\cdot40=10$ ✓</div></div></div>
 <div class="card"><div class="keep"><div class="qbody"><div class="qh"><span class="pg">講義 p.3-2-8</span></div><div class="prac"><div><div class="q"><span class="tag">練習</span><span>已知平行四邊形兩鄰邊長為 3，5，有一對角線長為 7，求另一對角線長 .</span></div><div style="margin-top:.4mm"><span class="tag">解</span> $x=\sqrt{19}$ .</div></div><div></div></div></div><div class="sol solA"><div><span class="st">詳解</span></div><div><span class="tg th">定理</span>平行四邊形定理：兩對角線平方和 $=$ 四邊平方和 $=2$（兩鄰邊平方和）。</div><div class="lead">設另一對角線長為 <span class="nw">$x$：</span></div><div>\[\begin{aligned}7^2+x^2&=2(3^2+5^2)\\49+x^2&=68\\x^2&=19\end{aligned}\]</div></div></div><div class="sol solB"><div class="ans">答：<b class="a">$x=\sqrt{19}$</b></div><div><span class="tg nt">注意</span>右邊是「兩鄰邊平方和」的 <b>2 倍</b>，別漏乘。</div></div></div>
 <div class="card"><div class="keep"><div class="qbody"><div class="qh"><span class="pg">講義 p.3-2-8</span></div><div class="ex"><div class="no">例 2</div><div>已知實數 <span class="nw">$x$，</span>$y$ 滿足 <span class="nw">$x^2+y^2=25$，</span>求 $3x+4y$ 的最大值與最小值，並分別求有最大值與最小值</div><div>時，$x$ 與 $y$ 的值 .</div></div></div><div class="sol solA"><div><span class="st">詳解</span><span class="tg tk">技巧</span>看到「平方和固定、求一次式範圍」⇒ <b>柯西不等式</b>。配對：<span class="nw">$\vv{a}=(3,4)$，</span><span class="nw">$\vv{b}=(x,y)$。</span>\[(3^2+4^2)(x^2+y^2)\ge(3x+4y)^2\]</div><div>\[25\cdot25\ge(3x+4y)^2\Rightarrow-25\le3x+4y\le25\]等號：<span class="nw">$\dfrac x3=\dfrac y4=t$，</span>代回 <span class="nw">$x^2+y^2=25$：</span><span class="nw">$25t^2=25$，</span><span class="nw">$t=\pm1$。</span></div></div></div><div class="sol solB"><div>最大值 <b class="a">25</b>，此時 <b class="a">$(x,y)=(3,4)$</b><br/>最小值 <b class="a">$-25$</b>，此時 <b class="a">$(x,y)=(-3,-4)$</b><br/><span class="tg bc">補充</span>幾何意義：圓 $x^2+y^2=25$ 上的點 $(x,y)$ 與 $(3,4)$ 同向時內積最大。</div></div></div>
